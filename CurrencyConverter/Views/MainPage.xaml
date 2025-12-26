@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CurrencyConverter.Views.MainPage"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="25">
+            <!-- Заголовок -->
+            <Label Text="Конвертер валют"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,20,0,10"
+                   TextColor="DarkBlue"/>
+
+            <!-- Дата -->
+            <Frame BackgroundColor="LightGreen"
+                   BorderColor="Green"
+                   CornerRadius="10"
+                   Padding="15"
+                   HasShadow="True">
+                <HorizontalStackLayout Spacing="15">
+                    <Label Text="Дата"
+                           VerticalOptions="Center"
+                           FontSize="21"
+                           TextColor="DarkBlue"
+                           FontAttributes="Bold"/>
+                    <DatePicker x:Name="datePicker"
+                                Date="{Binding SelectedDate}"
+                                DateSelected="OnDateSelected"
+                                HorizontalOptions="FillAndExpand"
+                                FontSize="18"
+                                TextColor="CornflowerBlue"
+                                MinimumDate="{Binding MinimumDate}"
+                                MaximumDate="{Binding MaximumDate}"/>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Курс на выбранную дату -->
+            <Label Text="{Binding RateInfo}"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"/>
+
+            <!-- Исходная валюта -->
+            <Frame BackgroundColor="LightGreen"
+                   BorderColor="Green"
+                   CornerRadius="10"
+                   Padding="15"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Picker ItemsSource="{Binding Currencies}"
+                            SelectedItem="{Binding FromCurrency}"
+                            ItemDisplayBinding="{Binding DisplayName}"
+                            Title="Выберите валюту"
+                            TitleColor="DarkBlue"
+                            FontSize="18"
+                            TextColor="CornflowerBlue"
+                            BackgroundColor="#2AFFFFFF" />
+
+
+                    <Entry Text="{Binding FromAmount}"
+                           Placeholder="Введите сумму"
+                           BackgroundColor="#2AFFFFFF"
+                           Keyboard="Numeric"
+                           FontSize="18"
+                           TextColor="Blue"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Иконка обмена -->
+            <Label Text="⇅"
+                   FontSize="32"
+                   HorizontalOptions="Center"
+                   TextColor="#2196F3"/>
+
+            <!-- Целевая валюта -->
+            <Frame BackgroundColor="LightGreen"
+                   BorderColor="Green"
+                   CornerRadius="10"
+                   Padding="15"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Picker ItemsSource="{Binding Currencies}"
+                            SelectedItem="{Binding ToCurrency}"
+                            ItemDisplayBinding="{Binding DisplayName}"
+                            Title="Выберите валюту"
+                            TitleColor="DarkBlue"
+                            TextColor="CornflowerBlue"
+                            FontSize="18"/>
+                    <Entry Text="{Binding ToAmount}"
+                           Placeholder="Результат"
+                           IsReadOnly="True"
+                           FontSize="18"
+                           TextColor="#2196F3"
+                           />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Информация о курсе -->
+            <Label Text="{Binding ExchangeRateInfo}"
+                   FontSize="12"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
